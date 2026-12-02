@@ -1,5 +1,6 @@
 package com.intellij.formatter.bootstrap;
 
+import com.intellij.codeInsight.ExternalAnnotationsManager;
 import com.intellij.core.CoreJavaPsiImplementationHelper;
 import com.intellij.formatter.services.SimpleTransferredWriteActionService;
 import com.intellij.formatter.services.codestyle.CodeStyleSchemesService;
@@ -13,6 +14,7 @@ import com.intellij.formatter.services.formatting.PomModelService;
 import com.intellij.formatter.services.project.ProjectFileIndexService;
 import com.intellij.formatter.services.project.ProjectRootManagerService;
 import com.intellij.formatter.services.project.ResolveScopeService;
+import com.intellij.formatter.services.psi.ExternalAnnotationsService;
 import com.intellij.formatter.services.psi.InjectedLanguageService;
 import com.intellij.formatter.services.psi.JavaPsiFacadeService;
 import com.intellij.formatter.services.psi.PsiDocumentService;
@@ -209,6 +211,8 @@ public class ServicesRegistrar {
         project.registerService(JavaPsiImplementationHelper.class, new CoreJavaPsiImplementationHelper(project));
         project.registerService(JvmPsiConversionHelper.class, new JvmPsiConversionHelperImpl());
         project.registerService(JavaPsiFacade.class, new JavaPsiFacadeService(project));
+        project.registerService(ExternalAnnotationsManager.class,
+                                new ExternalAnnotationsService(PsiManager.getInstance(project)));
         project.registerService(PsiElementFactory.class, new PsiElementFactoryImpl(project));
         project.registerService(PsiFileFactory.class, new PsiFileFactoryImpl(project));
 

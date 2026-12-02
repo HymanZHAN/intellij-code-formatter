@@ -41,6 +41,7 @@ import org.jetbrains.yaml.YAMLParserDefinition;
 import org.jetbrains.yaml.formatter.YAMLFormattingModelBuilder;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -263,9 +264,9 @@ public class LanguageExtensionsRegistrar {
         LanguageParserDefinitions.INSTANCE.addExplicitExtension(jsonLanguage, new JsonParserDefinition());
         LanguageFormatting.INSTANCE.addExplicitExtension(jsonLanguage, new JsonFormattingBuilderModel());
 
-        tryRegisterSyntaxDefinition(jsonLanguage, "com.intellij.json.JsonLanguageDefinition");
-        tryRegisterElementTypeConverter(jsonLanguage, "com.intellij.json.JsonFileTypeConverterFactory");
-        tryRegisterElementTypeConverter(jsonLanguage, "com.intellij.json.psi.JsonElementTypeConverterFactory");
+        tryRegisterSyntaxDefinition(jsonLanguage, "com.intellij.json.syntax.JsonLanguageDefinition");
+        tryRegisterElementTypeConverter(jsonLanguage, "com.intellij.json.JsonFileTypeConverterFactory",
+                                        "com.intellij.json.psi.JsonElementTypeConverterFactory");
 
         registeredLanguages.add("JSON_INTERNAL");
         debug(COMPONENT, "Registered JSON");
@@ -310,6 +311,10 @@ public class LanguageExtensionsRegistrar {
 
         LanguageParserDefinitions.INSTANCE.addExplicitExtension(YAMLLanguage.INSTANCE, new YAMLParserDefinition());
         LanguageFormatting.INSTANCE.addExplicitExtension(YAMLLanguage.INSTANCE, new YAMLFormattingModelBuilder());
+
+        tryRegisterSyntaxDefinition(YAMLLanguage.INSTANCE, "com.intellij.yaml.syntax.YamlSyntaxDefinitionExtension");
+        tryRegisterElementTypeConverter(YAMLLanguage.INSTANCE, "org.jetbrains.yaml.YamlFileElementTypeConverterFactory",
+                                        "org.jetbrains.yaml.YamlElementTypeConverterFactory");
 
         registeredLanguages.add("YAML_INTERNAL");
         debug(COMPONENT, "Registered YAML");
@@ -382,11 +387,6 @@ public class LanguageExtensionsRegistrar {
                                         language, className, "SyntaxDefinition");
     }
 
-    private static void tryRegisterElementTypeConverterSimple(Language language, String className) {
-        tryRegisterViaSingletonRegistry("com.intellij.platform.syntax.psi.ElementTypeConverters", "getInstance",
-                                        language, className, "ElementTypeConverter (simple)");
-    }
-
     /**
      * Looks up the singleton returned by {@code registryClassName.accessorMethodName()}, instantiates
      * {@code extensionClassName}, and registers it via {@code addExplicitExtension(Language, Object)}.
@@ -407,16 +407,20 @@ public class LanguageExtensionsRegistrar {
         }
     }
 
-    private static void tryRegisterElementTypeConverter(Language language, String className) {
+    private static void tryRegisterElementTypeConverter(Language language, String... classNames) {
         try {
             var convertersClass = Class.forName("com.intellij.platform.syntax.psi.ElementTypeConverters");
             var getInstance = convertersClass.getDeclaredMethod("getInstance");
             var converters = getInstance.invoke(null);
 
-            var converterFactoryClass = Class.forName(className);
-            var languageFactory = converterFactoryClass.getDeclaredConstructor().newInstance();
-            var languageGetConverterMethod = converterFactoryClass.getMethod("getElementTypeConverter");
-            var languageConverter = languageGetConverterMethod.invoke(languageFactory);
+            // All converters must be registered together: addExplicitExtension replaces the previous factory.
+            var elementTypeConverters = new ArrayList<Object>();
+            for (String className : classNames) {
+                var converterFactoryClass = Class.forName(className);
+                var languageFactory = converterFactoryClass.getDeclaredConstructor().newInstance();
+                elementTypeConverters.add(
+                        converterFactoryClass.getMethod("getElementTypeConverter").invoke(languageFactory));
+            }
 
             var commonFactoryClass =
                     Class.forName("com.intellij.platform.syntax.psi.CommonElementTypeConverterFactory");
@@ -427,7 +431,8 @@ public class LanguageExtensionsRegistrar {
             var compositeClass = Class.forName("com.intellij.platform.syntax.psi.CompositeElementTypeConverter");
             var compositeConstructor = compositeClass.getConstructor(List.class);
             compositeConstructor.setAccessible(true);
-            var compositeConverter = compositeConstructor.newInstance(List.of(languageConverter, commonConverter));
+            elementTypeConverters.add(commonConverter);
+            var compositeConverter = compositeConstructor.newInstance(elementTypeConverters);
 
             var factoryClass = Class.forName("com.intellij.platform.syntax.psi.ElementTypeConverterFactory");
             InvocationHandler handler = (proxy, method, args) -> {
@@ -441,10 +446,8 @@ public class LanguageExtensionsRegistrar {
 
             var addMethod = converters.getClass().getMethod("addExplicitExtension", Language.class, Object.class);
             addMethod.invoke(converters, language, factoryProxy);
-        } catch (ClassNotFoundException e) {
-            skipped(COMPONENT, "ElementTypeConverter for " + language.getID(), "class not found");
         } catch (Exception e) {
-            tryRegisterElementTypeConverterSimple(language, className);
+            throw new IllegalStateException("Failed to register element type converters for " + language.getID(), e);
         }
     }
 

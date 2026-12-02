@@ -70,28 +70,30 @@ public class RegistryInitializer {
             var companion = companionField.get(null);
             var companionClass = companion.getClass();
 
-            // RegistryKeyDescriptor(name, defaultValue, description, restartRequired, pluginId, overriddenValue)
+            // IDEA 2026 adds the plugin descriptor path to RegistryKeyDescriptor.
             var descriptorClass = Class.forName("com.intellij.openapi.util.registry.RegistryKeyDescriptor");
             var descriptorConstructor =
                     descriptorClass.getConstructor(String.class, String.class, String.class, boolean.class,
-                                                   boolean.class, String.class);
+                                                   boolean.class, String.class, String.class);
 
             Map<String, Object> keys = new HashMap<>();
 
             // Java: Use modern method chain formatting (IDEA 2021.2+)
             keys.put("java.formatter.chained.calls.pre212.compatibility",
                      descriptorConstructor.newInstance("java.formatter.chained.calls.pre212.compatibility", "false",
-                                                       "Java formatter backward compatibility", false, false, null));
+                                                       "Java formatter backward compatibility", false, false, null,
+                                                       null));
 
             // Groovy: PSI-based formatting is more accurate than document-based
             keys.put("groovy.document.based.formatting",
                      descriptorConstructor.newInstance("groovy.document.based.formatting", "false",
-                                                       "Groovy document based formatting", false, false, null));
+                                                       "Groovy document based formatting", false, false, null, null));
 
             // Kotlin: Don't auto-add trailing commas (matches default IDE behavior)
             keys.put("kotlin.formatter.allowTrailingCommaOnCallSite",
                      descriptorConstructor.newInstance("kotlin.formatter.allowTrailingCommaOnCallSite", "false",
-                                                       "Allow a trailing comma on call-site", false, false, null));
+                                                       "Allow a trailing comma on call-site", false, false, null,
+                                                       null));
 
             // Register keys and mark registry as loaded
             var setContributedKeysMethod = companionClass.getMethod("setContributedKeys", Map.class);

@@ -246,6 +246,22 @@ class JavaFormatterTest {
     }
 
     @Test
+    @DisplayName("Multi-catch exception types")
+    void multiCatch() throws FormattingException {
+        var input = "public class Test{void m(){try{}catch(java.io.IOException|IllegalStateException e){}}}";
+        var expected = """
+                public class Test {
+                    void m() {
+                        try {
+                        } catch (java.io.IOException | IllegalStateException e) {
+                        }
+                    }
+                }""";
+
+        assertEquals(expected, StandaloneFormatter.formatCode(input, "Test.java"));
+    }
+
+    @Test
     @DisplayName("Interface with default method")
     void interfaceWithDefaultMethod() throws FormattingException {
         var input = "public interface Service{void process();default void log(){System.out.println(\"log\");}}";

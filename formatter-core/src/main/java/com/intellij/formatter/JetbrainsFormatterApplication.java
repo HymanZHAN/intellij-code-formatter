@@ -43,7 +43,7 @@ import static com.intellij.formatter.bootstrap.FormatterBootstrap.initialize;
  * @see CodeStyleLoader
  */
 public final class JetbrainsFormatterApplication {
-    private static final String VERSION = "2025.3.2";
+    private static final String VERSION = "2026.3.0.1";
     private static final int EXIT_SUCCESS = 0;
     private static final int EXIT_NOT_FORMATTED = 1;
     private static final int EXIT_ERROR = 2;
@@ -203,7 +203,7 @@ public final class JetbrainsFormatterApplication {
         System.out.println("    2    Error (bad directory, or a file failed to read/format)");
         System.out.println();
         System.out.println("NOTES:");
-        System.out.println("    - Requires Java 21 or later");
+        System.out.println("    - Requires Java 25 or later");
         System.out.println("    - First run may take 2-3 seconds for JVM warmup");
     }
 }

@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- Upgraded the formatting engine to IntelliJ IDEA 2026.3.0.1, using its modular
+  JAR layout and bundled library versions.
+- Java 25 or higher is now required to build and run the formatter and Maven plugin.
 - Migrated the build system from Gradle to Maven, for consistency with other
   ICIJ projects. Use `./mvnw package` instead of `./gradlew build`; the fat
   jar is now produced at `target/intellij-code-formatter.jar` instead of

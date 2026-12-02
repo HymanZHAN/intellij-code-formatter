@@ -30,7 +30,7 @@ The following file types are supported via the library API (`StandaloneFormatter
 
 ## Requirements
 
-- **Java 21** or higher
+- **Java 25** or higher (required by IntelliJ IDEA 2026.3.0.1)
 - **Maven 3.9+** (wrapper included)
 
 ## Quick Start
@@ -49,7 +49,7 @@ git clone <repository-url>
 
 > **Note**: These must be two separate `./mvnw` invocations, not `./mvnw generate-sources package`. Maven resolves this project's dependencies once, up front, based on whatever already exists on disk when the command starts — before running any phase, including `generate-sources` itself. On a fresh clone, `target/ide` doesn't exist yet, so a single invocation that includes `package` fails immediately, before ever reaching the phase that would download IntelliJ IDEA and create those files. Running `generate-sources` as its own invocation first populates `target/ide`; only then does a second invocation find the files already present. This two-step is only needed on a fresh clone, or any time after `./mvnw clean` (which removes `target/`, including the extracted JARs) — once `target/ide` exists, ordinary `./mvnw package` runs work fine on their own.
 >
-> The first build downloads IntelliJ IDEA Community Edition (~1.5GB) and extracts the required JARs. Subsequent builds skip the download (cached); extraction re-runs each time.
+> The first build downloads IntelliJ IDEA 2026.3.0.1 (~1.7GB) and extracts the required modular JARs. Subsequent builds skip the download (cached); extraction re-runs each time. After upgrading the IntelliJ version, run `./mvnw clean`, then repeat the two build commands above to avoid mixing old and new JARs.
 
 ### 2. Format Files
 
@@ -145,7 +145,8 @@ default) for `.java` files. Internally, each goal forks a `java` subprocess
 running `formatter-core`'s CLI with the `--add-opens` flags it requires —
 this is necessary because those flags can't be applied to your build's
 already-running Maven JVM, so expect each bound module to pay a small
-(~2-3 second) JVM startup cost.
+(~2-3 second) JVM startup cost. Run Maven with Java 25 or higher: the fork uses
+the same JDK as Maven.
 
 ### Packaging and the first run
 

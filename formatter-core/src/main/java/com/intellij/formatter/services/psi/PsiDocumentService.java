@@ -8,6 +8,7 @@ import com.intellij.psi.FileViewProvider;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.PsiManager;
 import com.intellij.psi.impl.BooleanRunnable;
+import com.intellij.psi.impl.DocumentCommitKind;
 import com.intellij.psi.impl.PsiDocumentManagerBase;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -47,10 +48,10 @@ public class PsiDocumentService extends PsiDocumentManagerBase {
     }
 
     @Override
-    protected boolean finishCommitInWriteAction(@NotNull Document document,
-                                                @NotNull List<? extends BooleanRunnable> finishProcessors,
-                                                @NotNull List<? extends BooleanRunnable> reparseInjectedProcessors,
-                                                boolean synchronously) {
+    protected boolean finishCommitWithPublishing(@NotNull Document document,
+                                                 @NotNull List<? extends BooleanRunnable> finishProcessors,
+                                                 @NotNull List<? extends BooleanRunnable> reparseInjectedProcessors,
+                                                 @NotNull DocumentCommitKind commitKind) {
         return true;
     }
 

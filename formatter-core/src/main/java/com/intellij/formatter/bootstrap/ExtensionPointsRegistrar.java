@@ -90,6 +90,7 @@ public class ExtensionPointsRegistrar {
 
         // Meta language and injection support
         registerSafe(area, "com.intellij.metaLanguage", "com.intellij.lang.MetaLanguage");
+        registerSafe(area, "com.intellij.metaLanguageProvider", "com.intellij.lang.MetaLanguageProvider");
         registerSafe(area, "com.intellij.languageInjector", "com.intellij.psi.LanguageInjector");
 
         debug(COMPONENT, "Application extension points registered");
