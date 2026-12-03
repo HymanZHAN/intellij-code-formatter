@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- Linux x86-64 GraalVM native CLI build, packaged with the required headless AWT libraries.
+- Native/JVM CLI parity checks and native build/release artifacts in CI.
+- The launcher prefers the native binary when available, with a JVM fallback.
+
+### Fixed
+- Registered Java's Javadoc preprocessor and brace-enforcement postprocessor, restoring
+  comment normalization and configured forced braces in both JVM and native builds.
+- Shared the project tree aspect during PSI transactions so comment and brace edits
+  remain synchronized with document text.
+
+### Removed
+- Removed the Maven-plugin module; the project now focuses on the standalone CLI.
+- Removed Kotlin, Groovy, XML/HTML, JSON, YAML, and Properties source formatting.
+  Only Java source files are supported; code-style configuration still uses XML.
+
 ### Changed
 - Upgraded the formatting engine to IntelliJ IDEA 2026.3.0.1, using its modular
   JAR layout and bundled library versions.

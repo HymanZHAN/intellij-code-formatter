@@ -5,12 +5,19 @@ import com.intellij.formatter.core.StandaloneFormatter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Tests for Java code formatting.
  */
 @DisplayName("Java Formatter Tests")
 class JavaFormatterTest {
+    @Test
+    void rejectsNonJavaFiles() {
+        assertThrows(FormattingException.class, () -> StandaloneFormatter.formatCode("{}", "test.json"));
+        assertThrows(FormattingException.class, () -> StandaloneFormatter.formatCodeRange("{}", "test.kt", 1, 1));
+    }
+
     @Test
     @DisplayName("Simple class with method")
     void simpleClassWithMethod() throws FormattingException {
@@ -179,6 +186,7 @@ class JavaFormatterTest {
                 public class Test {
                     /**
                      * Method description.
+                     *
                      * @param x input
                      * @return result
                      */

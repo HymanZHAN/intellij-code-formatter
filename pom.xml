@@ -46,7 +46,6 @@
 
   <modules>
     <module>formatter-core</module>
-    <module>maven-plugin</module>
   </modules>
 
   <distributionManagement>
@@ -149,7 +148,7 @@
           <!-- 'oss' mode (not the minimal 'resolveCiFriendliesOnly') is required for
                Central: it resolves ${revision} AND inlines inherited coordinates
                (groupId, name, description...) into a self-contained POM. Without it,
-               formatter-core/maven-plugin's deployed POM has no explicit groupId (only
+               formatter-core's deployed POM has no explicit groupId (only
                inherited via <parent>), and Central's ingestion - which parses the POM
                file directly rather than resolving inheritance - rejects it with
                "Failed to get coordinates from pom file". -->

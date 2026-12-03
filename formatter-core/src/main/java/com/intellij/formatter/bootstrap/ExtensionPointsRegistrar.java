@@ -11,9 +11,8 @@ import static com.intellij.formatter.bootstrap.BootstrapLogger.skipped;
  * Registrar for IntelliJ Platform extension points required for standalone formatting.
  *
  * <p>Extension points are the plugin infrastructure of IntelliJ IDEA - they allow
- * plugins to extend IDE functionality. For standalone formatting, we need to
- * manually register the extension points that would normally be loaded from
- * plugin.xml descriptors.</p>
+ * plugins to extend IDE functionality. For standalone formatting, we need to manually register the extension points
+ * that would normally be loaded from plugin.xml descriptors.</p>
  *
  * <h2>Why Extension Points Are Required</h2>
  * <p>The formatting engine queries extension points to find:</p>
@@ -68,6 +67,9 @@ public class ExtensionPointsRegistrar {
         registerSafe(area, "com.intellij.preFormatProcessor",
                      "com.intellij.psi.impl.source.codeStyle.PreFormatProcessor");
 
+        registerSafe(area, "com.intellij.java.templateFormattingSupport",
+                     "com.intellij.java.impl.template.JavaTemplateFormattingSupport");
+
         // PSI infrastructure extension points
         registerSafe(area, "com.intellij.lang.parserDefinition", "com.intellij.lang.ParserDefinition");
         registerSafe(area, "com.intellij.fileType", "com.intellij.openapi.fileTypes.FileType");
@@ -80,10 +82,6 @@ public class ExtensionPointsRegistrar {
                      "com.intellij.openapi.editor.impl.DocumentWriteAccessGuard");
         registerSafe(area, "com.intellij.smartPointer.anchorProvider",
                      "com.intellij.psi.impl.smartPointers.SmartPointerAnchorProvider");
-
-        // Groovy-specific: inline AST transformations for proper Groovy formatting
-        registerSafe(area, "org.intellij.groovy.inlineASTTransformationSupport",
-                     "org.jetbrains.plugins.groovy.transformations.inline.GroovyInlineASTTransformationSupport");
 
         // IDEA 2025.x multiverse support (for multi-context code insight)
         registerSafe(area, "com.intellij.multiverseEnabler", "com.intellij.codeInsight.multiverse.MultiverseEnabler");
@@ -100,8 +98,8 @@ public class ExtensionPointsRegistrar {
      * Registers all required project-level extension points.
      *
      * <p>Project-level extension points are scoped to individual projects.
-     * For standalone formatting we only have one mock project, but the
-     * infrastructure still requires these extension points to be present.</p>
+     * For standalone formatting we only have one mock project, but the infrastructure still requires these extension
+     * points to be present.</p>
      *
      * @param project the mock project instance
      */
@@ -125,11 +123,11 @@ public class ExtensionPointsRegistrar {
      * Safely registers an extension point, ignoring failures.
      *
      * <p>Some extension points may already be registered by IntelliJ core classes,
-     * or may not exist in certain IntelliJ versions. We use INTERFACE kind which
-     * allows multiple extensions to be registered for the same point.</p>
+     * or may not exist in certain IntelliJ versions. We use INTERFACE kind which allows multiple extensions to be
+     * registered for the same point.</p>
      *
-     * @param area           the extension area (application or project level)
-     * @param name           the extension point name (e.g., "com.intellij.lang.formatter")
+     * @param area the extension area (application or project level)
+     * @param name the extension point name (e.g., "com.intellij.lang.formatter")
      * @param interfaceClass the interface class that extensions must implement
      */
     private static void registerSafe(ExtensionsAreaImpl area, String name, String interfaceClass) {

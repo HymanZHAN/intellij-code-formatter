@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CORE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GRAALVM_HOME="${GRAALVM_HOME:-${JAVA_HOME:-}}"
+if [[ ! -x "$GRAALVM_HOME/bin/native-image" ]]; then
+    echo "Set JAVA_HOME or GRAALVM_HOME to a GraalVM JDK 25 installation." >&2
+    exit 1
+fi
+if [[ ! -f "$CORE_DIR/target/intellij-code-formatter.jar" ]]; then
+    echo "Build the JVM JAR first: ./mvnw generate-sources, then ./mvnw package." >&2
+    exit 1
+fi
+
+mkdir -p "$CORE_DIR/target/native"
+"$GRAALVM_HOME/bin/native-image" \
+    -J-Xmx4g --parallelism=4 -march=compatibility \
+    --no-fallback --exact-reachability-metadata \
+    -H:+UnlockExperimentalVMOptions -H:+AddAllCharsets -H:-UnlockExperimentalVMOptions \
+    -H:ConfigurationFileDirectories="$CORE_DIR/native" \
+    "$@" \
+    -jar "$CORE_DIR/target/intellij-code-formatter.jar" \
+    "$CORE_DIR/target/native/idea-format"
+
+# AWT requires the generated shared libraries beside the executable, even in headless mode.
+chmod a+rx "$CORE_DIR/target/native/idea-format"
+chmod a+r "$CORE_DIR/target/native/"*.so
+tar -czf "$CORE_DIR/target/idea-format-native.tar.gz" -C "$CORE_DIR/target/native" .
+echo "Native distribution: $CORE_DIR/target/idea-format-native.tar.gz"

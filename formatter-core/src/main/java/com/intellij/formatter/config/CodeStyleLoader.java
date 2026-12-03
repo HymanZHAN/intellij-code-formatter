@@ -91,10 +91,7 @@ public final class CodeStyleLoader {
 
     /**
      * Loads the ICIJ code style bundled in this jar (see {@link #BUNDLED_STYLE_RESOURCE}), for
-     * callers - such as the CLI and the Maven plugin, which forks it - that want ICIJ's style
-     * applied by default whenever no explicit style file is given. This resource lives here,
-     * on formatter-core's own classpath, rather than being resolved by a caller in a different
-     * jar/classloader (e.g. the Maven plugin), which cannot see inside this jar's resources.
+     * callers that want ICIJ's style applied by default whenever no explicit style file is given.
      *
      * @throws IOException if the bundled resource is missing or fails to parse
      */

@@ -14,7 +14,7 @@ import static com.intellij.formatter.bootstrap.BootstrapLogger.debug;
  *
  * <p>This class sets up all necessary services, extension points, and language support
  * required to use IntelliJ's code formatting engine without a full IDE installation.
- * Languages are loaded lazily based on file type to improve startup performance.</p>
+ * Java language support is loaded lazily on first use to improve startup performance.</p>
  *
  * <h2>Usage</h2>
  * <pre>{@code
@@ -58,8 +58,8 @@ public class FormatterBootstrap {
     /**
      * Initializes the IntelliJ Platform environment for standalone formatting.
      *
-     * <p>This method is thread-safe and idempotent. Languages are NOT loaded during
-     * initialization - they are loaded lazily when first needed.</p>
+     * <p>This method is thread-safe and idempotent. Java support is registered lazily
+     * when the first source file is formatted.</p>
      *
      * @throws RuntimeException if initialization fails
      */
@@ -84,8 +84,7 @@ public class FormatterBootstrap {
             ExtensionPointsRegistrar.registerProjectExtensionPoints(project);
             ServicesRegistrar.registerProjectServices(project);
 
-            // NOTE: Languages are NOT registered here anymore.
-            // They are loaded lazily via ensureLanguageRegistered() when formatting.
+            // Java is registered lazily via ensureLanguageRegistered() when formatting.
 
             initialized = true;
             debug(COMPONENT, "Initialization complete (languages will be loaded lazily)");
@@ -104,11 +103,10 @@ public class FormatterBootstrap {
     public static synchronized void ensureLanguageRegistered(String fileName) {
         ensureInitialized();
 
-        var group = LanguageExtensionsRegistrar.getLanguageGroupForFile(fileName);
-        if (group != null && !LanguageExtensionsRegistrar.isLanguageRegistered(group)) {
-            debug(COMPONENT, "Loading language for: " + fileName);
-            LanguageExtensionsRegistrar.registerLanguageGroup(group, application.getExtensionArea(), rootDisposable);
+        if (!fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".java")) {
+            throw new IllegalArgumentException("Only Java files are supported: " + fileName);
         }
+        LanguageExtensionsRegistrar.registerJava(application.getExtensionArea(), rootDisposable);
     }
 
     /**

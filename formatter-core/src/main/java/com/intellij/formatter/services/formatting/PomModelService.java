@@ -11,8 +11,7 @@ import lombok.Getter;
  * Service providing POM (Program Object Model) functionality for standalone formatting.
  *
  * <p>This implementation provides the minimal model aspects required for code formatting:
- * {@link TreeAspect} for AST operations and {@link PostprocessReformattingAspect}
- * for post-formatting operations.</p>
+ * {@link TreeAspect} for AST operations and {@link PostprocessReformattingAspect} for post-formatting operations.</p>
  *
  * @see PomModelImpl
  * @see MinimalPostprocessReformattingAspect
@@ -21,7 +20,7 @@ public class PomModelService extends PomModelImpl {
     @Getter
     private final PostprocessReformattingAspect reformattingAspect = new MinimalPostprocessReformattingAspect();
     @Getter
-    private final TreeAspect treeAspect = new TreeAspect();
+    private final TreeAspect treeAspect;
 
     /**
      * Creates a new POM model service for the specified project.
@@ -30,6 +29,8 @@ public class PomModelService extends PomModelImpl {
      */
     public PomModelService(Project project) {
         super(project);
+        // Transactions and PSI/document synchronization must use the same aspect instance.
+        treeAspect = TreeAspect.getInstance(project);
     }
 
     @Override

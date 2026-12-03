@@ -26,21 +26,7 @@ import static com.intellij.openapi.application.ApplicationManager.getApplication
  * Utility class providing standalone code formatting capabilities using IntelliJ IDEA's formatting engine.
  *
  * <p>This formatter initializes a minimal IntelliJ Platform environment and leverages
- * the native {@link CodeStyleManager} to format source code. It supports multiple
- * file types including Java, XML, JSON, YAML, Groovy, Kotlin, and Properties.</p>
- *
- * <h2>Supported File Types</h2>
- * <table>
- *     <tr><th>Language</th><th>Extensions</th></tr>
- *     <tr><td>Java</td><td>.java</td></tr>
- *     <tr><td>Kotlin</td><td>.kt, .kts, .gradle.kts</td></tr>
- *     <tr><td>Groovy</td><td>.groovy, .gradle</td></tr>
- *     <tr><td>XML</td><td>.xml, .xsd, .xsl, .xslt, .wsdl, .fxml, .pom</td></tr>
- *     <tr><td>HTML</td><td>.html, .htm, .xhtml</td></tr>
- *     <tr><td>JSON</td><td>.json</td></tr>
- *     <tr><td>YAML</td><td>.yaml, .yml</td></tr>
- *     <tr><td>Properties</td><td>.properties</td></tr>
- * </table>
+ * native {@link CodeStyleManager} to format Java source files.</p>
  *
  * <h2>Example Usage</h2>
  * <pre>{@code
@@ -50,16 +36,13 @@ import static com.intellij.openapi.application.ApplicationManager.getApplication
  *
  * // Format specific line range (1-based)
  * String rangeFormatted = StandaloneFormatter.formatCodeRange(javaCode, "Test.java", 1, 5);
- *
- * // Format XML
- * String xml = "<root><child>text</child></root>";
- * String formattedXml = StandaloneFormatter.formatCode(xml, "config.xml");
+
  * }</pre>
  *
  * <h2>Custom Code Styles</h2>
  * <p>Load custom IntelliJ code style settings before formatting:</p>
  * <pre>{@code
- * CodeStyleLoader.loadFromFile("/path/to/code-style.xml");
+ * new CodeStyleLoader("/path/to/code-style.xml").applyFromXml();
  * String formatted = StandaloneFormatter.formatCode(code, "MyClass.java");
  * }</pre>
  *

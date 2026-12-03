@@ -1,0 +1,886 @@
+{
+  "reflection": [
+    {"type": "com.intellij.ide.highlighter.JavaFileType"},
+    {"type": "com.intellij.java.impl.template.JavaTemplateFormattingSupport"},
+    {"type": "com.intellij.openapi.editor.impl.IntervalTreeImpl$IntervalNode", "fields": [{"name": "cachedDeltaUpToRoot"}]},
+    {"type": "com.intellij.openapi.editor.impl.RedBlackTree$Node", "fields": [{"name": "myFlags"}]},
+    {"type": "com.intellij.psi.impl.smartPointers.SmartPointerAnchorProvider"},
+    {
+      "type": "com.intellij.psi.impl.source.codeStyle.BracePostFormatProcessor",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
+    },
+    {
+      "type": "com.intellij.AbstractBundle",
+      "methods": [
+        {
+          "name": "getLazyMessage",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.Object[]"
+          ]
+        },
+        {
+          "name": "getMessage",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.Object[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.DynamicBundle",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Class",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.codeInsight.multiverse.CodeInsightContextManager"
+    },
+    {
+      "type": "com.intellij.codeInsight.multiverse.MultiverseEnabler"
+    },
+    {
+      "type": "com.intellij.concurrency.VarHandleWrapperImpl",
+      "methods": [
+        {
+          "name": "useVarHandlesInConcurrentCollections",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.configurationStore.JdomSerializerImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.diagnostic.PluginProblemReporter"
+    },
+    {
+      "type": "com.intellij.diagnostic.PluginProblemReporterImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.formatter.services.SimpleTransferredWriteActionService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.formatting.FormattingModelBuilder"
+    },
+    {
+      "type": "com.intellij.formatting.fileSet.FileSetDescriptor$State"
+    },
+    {
+      "type": "com.intellij.formatting.service.FormattingService"
+    },
+    {
+      "type": "com.intellij.java.syntax.JavaSyntaxBundle"
+    },
+    {
+      "type": "com.intellij.lang.LanguageFormattingRestriction"
+    },
+    {
+      "type": "com.intellij.lang.MetaLanguage"
+    },
+    {
+      "type": "com.intellij.lang.MetaLanguageProvider"
+    },
+    {
+      "type": "com.intellij.lang.ParserDefinition"
+    },
+    {
+      "type": "com.intellij.lang.injection.MultiHostInjector"
+    },
+    {
+      "type": "com.intellij.openapi.application.impl.ModalityStateEx",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.application.impl.ReadActionCacheImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.command.CommandListener",
+      "methods": [
+        {
+          "name": "beforeCommandFinished",
+          "parameterTypes": [
+            "com.intellij.openapi.command.CommandEvent"
+          ]
+        },
+        {
+          "name": "commandFinished",
+          "parameterTypes": [
+            "com.intellij.openapi.command.CommandEvent"
+          ]
+        },
+        {
+          "name": "commandStarted",
+          "parameterTypes": [
+            "com.intellij.openapi.command.CommandEvent"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.diagnostic.Logger",
+      "methods": [
+        {
+          "name": "getInstance",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.editor.event.DocumentListener[]"
+    },
+    {
+      "type": "com.intellij.openapi.editor.impl.DocumentMagicCoreImpl"
+    },
+    {
+      "type": "com.intellij.openapi.editor.impl.DocumentWriteAccessGuard"
+    },
+    {
+      "type": "com.intellij.openapi.editor.impl.LockFreeCOWSortedArray",
+      "fields": [
+        {
+          "name": "array"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.editor.impl.RedBlackTree",
+      "fields": [
+        {
+          "name": "modCount"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.openapi.extensions.impl.ExtensionPointImpl"
+    },
+    {
+      "type": "com.intellij.openapi.fileTypes.FileTypeManager"
+    },
+    {
+      "type": "com.intellij.openapi.util.SimpleModificationTracker"
+    },
+    {
+      "type": "com.intellij.openapi.util.UserDataHolderBase",
+      "fields": [
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.platform.syntax.psi.PsiSyntaxBuilderFactory"
+    },
+    {
+      "type": "com.intellij.platform.syntax.psi.PsiSyntaxBuilderFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.ExternalChangeActionUtil$PsiExternalChangeService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.LanguageSubstitutors",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.PsiTreeChangeListener"
+    },
+    {
+      "type": "com.intellij.psi.SingleRootFileViewProvider"
+    },
+    {
+      "type": "com.intellij.psi.augment.PsiAugmentProvider"
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.CodeStyleSettings",
+      "allPublicFields": true,
+      "fields": [
+        {
+          "name": "OTHER_INDENT_OPTIONS"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.CommonCodeStyleSettings",
+      "allPublicFields": true,
+      "fields": [
+        {
+          "name": "ALIGN_MULTILINE_BINARY_OPERATION"
+        },
+        {
+          "name": "ALIGN_MULTILINE_CHAINED_METHODS"
+        },
+        {
+          "name": "ALIGN_MULTILINE_PARAMETERS_IN_CALLS"
+        },
+        {
+          "name": "ALIGN_MULTILINE_TERNARY_OPERATION"
+        },
+        {
+          "name": "ARRAY_INITIALIZER_WRAP"
+        },
+        {
+          "name": "ASSERT_STATEMENT_WRAP"
+        },
+        {
+          "name": "ASSIGNMENT_WRAP"
+        },
+        {
+          "name": "BINARY_OPERATION_WRAP"
+        },
+        {
+          "name": "BRACE_STYLE"
+        },
+        {
+          "name": "CALL_PARAMETERS_WRAP"
+        },
+        {
+          "name": "CLASS_BRACE_STYLE"
+        },
+        {
+          "name": "DOWHILE_BRACE_FORCE"
+        },
+        {
+          "name": "ELSE_ON_NEW_LINE"
+        },
+        {
+          "name": "ENUM_CONSTANTS_WRAP"
+        },
+        {
+          "name": "EXTENDS_KEYWORD_WRAP"
+        },
+        {
+          "name": "EXTENDS_LIST_WRAP"
+        },
+        {
+          "name": "FOR_BRACE_FORCE"
+        },
+        {
+          "name": "FOR_STATEMENT_WRAP"
+        },
+        {
+          "name": "IF_BRACE_FORCE"
+        },
+        {
+          "name": "KEEP_BLANK_LINES_BEFORE_RBRACE"
+        },
+        {
+          "name": "KEEP_BLANK_LINES_BETWEEN_PACKAGE_DECLARATION_AND_HEADER"
+        },
+        {
+          "name": "KEEP_BLANK_LINES_IN_CODE"
+        },
+        {
+          "name": "KEEP_BLANK_LINES_IN_DECLARATIONS"
+        },
+        {
+          "name": "KEEP_CONTROL_STATEMENT_IN_ONE_LINE"
+        },
+        {
+          "name": "KEEP_FIRST_COLUMN_COMMENT"
+        },
+        {
+          "name": "KEEP_LINE_BREAKS"
+        },
+        {
+          "name": "KEEP_SIMPLE_BLOCKS_IN_ONE_LINE"
+        },
+        {
+          "name": "KEEP_SIMPLE_CLASSES_IN_ONE_LINE"
+        },
+        {
+          "name": "KEEP_SIMPLE_LAMBDAS_IN_ONE_LINE"
+        },
+        {
+          "name": "KEEP_SIMPLE_METHODS_IN_ONE_LINE"
+        },
+        {
+          "name": "LAMBDA_BRACE_STYLE"
+        },
+        {
+          "name": "METHOD_BRACE_STYLE"
+        },
+        {
+          "name": "METHOD_CALL_CHAIN_WRAP"
+        },
+        {
+          "name": "METHOD_PARAMETERS_WRAP"
+        },
+        {
+          "name": "RESOURCE_LIST_WRAP"
+        },
+        {
+          "name": "RIGHT_MARGIN"
+        },
+        {
+          "name": "SPACE_BEFORE_ARRAY_INITIALIZER_LBRACE"
+        },
+        {
+          "name": "TERNARY_OPERATION_WRAP"
+        },
+        {
+          "name": "THROWS_LIST_WRAP"
+        },
+        {
+          "name": "WHILE_BRACE_FORCE"
+        },
+        {
+          "name": "WRAP_COMMENTS"
+        },
+        {
+          "name": "WRAP_LONG_LINES"
+        },
+        {
+          "name": "WRAP_ON_TYPING"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.CommonCodeStyleSettings$IndentOptions",
+      "allPublicFields": true,
+      "fields": [
+        {
+          "name": "CONTINUATION_INDENT_SIZE"
+        },
+        {
+          "name": "INDENT_SIZE"
+        },
+        {
+          "name": "TAB_SIZE"
+        },
+        {
+          "name": "USE_TAB_CHARACTER"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.ExcludedFiles$State"
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.ExternalFormatProcessor"
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.FileIndentOptionsProvider"
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.JavaCodeStyleSettings",
+      "allPublicFields": true,
+      "fields": [
+        {
+          "name": "ANNOTATION_PARAMETER_WRAP"
+        },
+        {
+          "name": "CLASS_COUNT_TO_USE_IMPORT_ON_DEMAND"
+        },
+        {
+          "name": "ENUM_FIELD_ANNOTATION_WRAP"
+        },
+        {
+          "name": "IMPORT_LAYOUT_TABLE"
+        },
+        {
+          "name": "JD_ALIGN_EXCEPTION_COMMENTS"
+        },
+        {
+          "name": "JD_ALIGN_PARAM_COMMENTS"
+        },
+        {
+          "name": "JD_DO_NOT_WRAP_ONE_LINE_COMMENTS"
+        },
+        {
+          "name": "LAYOUT_STATIC_IMPORTS_SEPARATELY"
+        },
+        {
+          "name": "NAMES_COUNT_TO_USE_IMPORT_ON_DEMAND"
+        },
+        {
+          "name": "NEW_LINE_AFTER_LPAREN_IN_DECONSTRUCTION_PATTERN"
+        },
+        {
+          "name": "PACKAGES_TO_USE_IMPORT_ON_DEMAND"
+        },
+        {
+          "name": "RECORD_COMPONENTS_WRAP"
+        },
+        {
+          "name": "RPAREN_ON_NEW_LINE_IN_DECONSTRUCTION_PATTERN"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.JavaCodeStyleSettings$JavaLegacySettings"
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.PackageEntryTable",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.codeStyle.SoftMargins",
+      "methods": [
+        {
+          "name": "setSOFT_MARGINS",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.AnyPsiChangeListener",
+      "methods": [
+        {
+          "name": "afterPsiChanged",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "beforePsiChanged",
+          "parameterTypes": [
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.PsiDocumentTransactionListener",
+      "methods": [
+        {
+          "name": "transactionCompleted",
+          "parameterTypes": [
+            "com.intellij.openapi.editor.Document",
+            "com.intellij.psi.PsiFile"
+          ]
+        },
+        {
+          "name": "transactionStarted",
+          "parameterTypes": [
+            "com.intellij.openapi.editor.Document",
+            "com.intellij.psi.PsiFile"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.PsiTreeChangePreprocessor"
+    },
+    {
+      "type": "com.intellij.psi.impl.java.stubs.JavaStubElementTypePsiElementMappingRegistry",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.source.codeStyle.PostFormatProcessor"
+    },
+    {
+      "type": "com.intellij.psi.impl.source.codeStyle.PreFormatProcessor"
+    },
+    {
+      "type": "com.intellij.psi.impl.source.tree.CompositeElement",
+      "fields": [
+        {
+          "name": "firstChild"
+        },
+        {
+          "name": "lastChild"
+        },
+        {
+          "name": "myCachedLength"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.source.tree.LazyParseableElement",
+      "fields": [
+        {
+          "name": "myParsed"
+        },
+        {
+          "name": "myText"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.source.tree.TreeElement",
+      "fields": [
+        {
+          "name": "myNextSibling"
+        },
+        {
+          "name": "myParent"
+        },
+        {
+          "name": "myPrevSibling"
+        },
+        {
+          "name": "myStartOffsetInParent"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.source.tree.injected.InjectedLanguageManagerImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.intellij.openapi.project.Project"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.impl.source.tree.mvcc.VersionedPsiReference",
+      "fields": [
+        {
+          "name": "payloadMap"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.psi.util.ReadActionCache"
+    },
+    {
+      "type": "com.intellij.util.concurrency.TransferredWriteActionService"
+    },
+    {
+      "type": "com.intellij.util.containers.ConcurrentIntObjectHashMap",
+      "fields": [
+        {
+          "name": "baseCount"
+        },
+        {
+          "name": "cellsBusy"
+        },
+        {
+          "name": "sizeCtl"
+        },
+        {
+          "name": "transferIndex"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.util.containers.ConcurrentLongObjectHashMap",
+      "fields": [
+        {
+          "name": "baseCount"
+        },
+        {
+          "name": "cellsBusy"
+        },
+        {
+          "name": "sizeCtl"
+        },
+        {
+          "name": "transferIndex"
+        }
+      ]
+    },
+    {
+      "type": "com.intellij.util.containers.LockFreeCopyOnWriteArrayList",
+      "fields": [
+        {
+          "name": "array"
+        }
+      ]
+    },
+    {
+      "type": "gnu.trove.TObjectHashingStrategy"
+    },
+    {
+      "type": "io.opentelemetry.api.incubator.trace.ExtendedDefaultTracerProvider"
+    },
+    {
+      "type": "java.awt.GraphicsEnvironment",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "isHeadless",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Boolean",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "getBoolean",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Object[]"
+    },
+    {
+      "type": "java.lang.System",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "load",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.util.ResourceBundle",
+      "fields": [{"name": "parent"}],
+      "methods": [{"name": "setParent", "parameterTypes": ["java.util.ResourceBundle"]}]
+    },
+    {
+      "type": "jdk.internal.vm.VMSupport",
+      "methods": [
+        {
+          "name": "getAgentProperties",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "kotlinx.coroutines.EventLoopImplBase"
+    },
+    {
+      "type": "kotlinx.coroutines.JobSupport"
+    },
+    {
+      "type": "kotlinx.coroutines.flow.StateFlowImpl"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.DispatchedContinuation"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LimitedDispatcher"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LockFreeTaskQueue"
+    },
+    {
+      "type": "kotlinx.coroutines.internal.LockFreeTaskQueueCore"
+    },
+    {
+      "type": "kotlinx.coroutines.scheduling.CoroutineScheduler"
+    },
+    {
+      "type": "sun.management.VMManagementImpl",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "compTimeMonitoringSupport"
+        },
+        {
+          "name": "currentThreadCpuTimeSupport"
+        },
+        {
+          "name": "objectMonitorUsageSupport"
+        },
+        {
+          "name": "otherThreadCpuTimeSupport"
+        },
+        {
+          "name": "remoteDiagnosticCommandsSupport"
+        },
+        {
+          "name": "synchronizerUsageSupport"
+        },
+        {
+          "name": "threadAllocatedMemorySupport"
+        },
+        {
+          "name": "threadContentionMonitoringSupport"
+        }
+      ]
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.codeInsight.multiverse.CodeInsightContextManager"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.openapi.command.CommandListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.openapi.editor.ex.DocumentBulkUpdateListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.openapi.fileEditor.impl.FileDocumentBindingListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.openapi.vfs.VirtualFileListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.psi.impl.AnyPsiChangeListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.psi.impl.PsiDocumentTransactionListener"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.psi.impl.PsiDocumentTransactionListenerBackgroundable"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.intellij.psi.util.PsiModificationTracker$Listener"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "glob": "META-INF/services/com.intellij.platform.diagnostic.telemetry.TelemetryManager"
+    },
+    {
+      "glob": "icij-codestyle.xml"
+    },
+    {
+      "glob": "localization/messages/CodeStyleBundle.properties"
+    },
+    {
+      "glob": "localization/messages/CodeStyleBundle_en.properties"
+    },
+    {
+      "glob": "localization/messages/CodeStyleBundle_en_US.properties"
+    },
+    {
+      "glob": "localization/messages/JavaSyntaxBundle.properties"
+    },
+    {
+      "glob": "localization/messages/JavaSyntaxBundle_en.properties"
+    },
+    {
+      "glob": "localization/messages/JavaSyntaxBundle_en_US.properties"
+    },
+    {
+      "glob": "messages/CodeStyleBundle.properties"
+    },
+    {
+      "glob": "messages/JavaSyntaxBundle.properties"
+    },
+    {
+      "glob": "misc/registry.override.properties"
+    },
+    {
+      "glob": "misc/registry.properties"
+    },
+    {
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en.properties"
+    },
+    {
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en_US.properties"
+    },
+    {
+      "bundle": "localization//messages/CodeStyleBundle"
+    },
+    {
+      "bundle": "localization//messages/JavaSyntaxBundle"
+    },
+    {
+      "bundle": "messages.CodeStyleBundle"
+    },
+    {
+      "bundle": "messages.JavaSyntaxBundle"
+    },
+    {
+      "bundle": "sun.awt.resources.awt"
+    }
+  ]
+}

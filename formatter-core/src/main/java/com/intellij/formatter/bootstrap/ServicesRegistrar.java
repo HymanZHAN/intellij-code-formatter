@@ -21,6 +21,9 @@ import com.intellij.formatter.services.psi.PsiDocumentService;
 import com.intellij.formatting.Formatter;
 import com.intellij.formatting.FormatterImpl;
 import com.intellij.formatting.FormattingProgressCallbackFactory;
+import com.intellij.ide.todo.DefaultTodoDefaultPatternProvider;
+import com.intellij.ide.todo.TodoConfiguration;
+import com.intellij.ide.todo.TodoDefaultPatternProvider;
 import com.intellij.lang.DefaultASTFactory;
 import com.intellij.lang.DefaultASTFactoryImpl;
 import com.intellij.lang.PsiBuilderFactory;
@@ -66,6 +69,8 @@ import com.intellij.psi.impl.ResolveScopeManager;
 import com.intellij.psi.impl.smartPointers.SmartPointerManagerImpl;
 import com.intellij.psi.impl.source.codeStyle.CodeStyleManagerImpl;
 import com.intellij.psi.impl.source.resolve.ResolveCache;
+import com.intellij.psi.search.IndexPatternOptimizer;
+import com.intellij.psi.search.IndexPatternOptimizerImpl;
 import com.intellij.psi.search.ProjectScopeBuilder;
 import com.intellij.psi.search.ProjectScopeBuilderImpl;
 import com.intellij.psi.util.CachedValuesManager;
@@ -84,9 +89,8 @@ import static com.intellij.formatter.bootstrap.BootstrapLogger.warn;
  * Registrar for application and project level services required for standalone formatting.
  *
  * <p>IntelliJ Platform uses a service locator pattern where services are retrieved via
- * {@code ServiceManager.getService()}. For standalone formatting, we register minimal
- * implementations of these services that provide just enough functionality for the
- * formatting engine to work.</p>
+ * {@code ServiceManager.getService()}. For standalone formatting, we register minimal implementations of these services
+ * that provide just enough functionality for the formatting engine to work.</p>
  *
  * <h2>Service Categories</h2>
  *
@@ -139,6 +143,11 @@ public class ServicesRegistrar {
         application.registerService(CodeStyleSettingsService.class, new CodeStyleSettingsProvider());
         tryRegisterAppCodeStyleSettingsManager(application);
         application.registerService(CodeStyleSchemes.class, new CodeStyleSchemesService());
+
+        // Javadoc formatting preserves multiline TODOs using IDEA's default patterns.
+        application.registerService(IndexPatternOptimizer.class, new IndexPatternOptimizerImpl());
+        application.registerService(TodoDefaultPatternProvider.class, new DefaultTodoDefaultPatternProvider());
+        application.registerService(TodoConfiguration.class, new TodoConfiguration());
 
         // Core formatting - the actual formatting engine
         application.registerService(Formatter.class, new FormatterImpl());
@@ -307,8 +316,7 @@ public class ServicesRegistrar {
      * Registers InjectedLanguageManager for language injection support.
      *
      * <p>Language injection allows one language to be embedded in another
-     * (e.g., SQL in Java strings). The real implementation is preferred,
-     * but we fall back to a stub if it fails.</p>
+     * (e.g., SQL in Java strings). The real implementation is preferred, but we fall back to a stub if it fails.</p>
      */
     @SuppressWarnings("unchecked")
     private static void registerInjectedLanguageManager(MockProject project) {
@@ -332,8 +340,8 @@ public class ServicesRegistrar {
      * Registers CodeInsightContextManager for IDEA 2025.x multiverse support.
      *
      * <p>IDEA 2025.x introduced "multiverse" for handling multiple contexts
-     * (e.g., different Kotlin/JVM targets). We create a proxy that returns
-     * empty/null for all methods since we don't need this for formatting.</p>
+     * (e.g., different Kotlin/JVM targets). We create a proxy that returns empty/null for all methods since we don't
+     * need this for formatting.</p>
      */
     @SuppressWarnings("unchecked")
     private static void registerCodeInsightContextManager(MockProject project) {

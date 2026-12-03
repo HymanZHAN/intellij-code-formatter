@@ -24,6 +24,47 @@ class CustomConfigTest {
     }
 
     @Test
+    void formatsJavadocAndEnforcesBraces() throws Exception {
+        loader = new CodeStyleLoader(getResourcePath("code-style-processors.xml")).applyFromXml();
+        var input = """
+                class Test {
+                    /**
+                     * Example.
+                     * @param longer first
+                     * @param x second
+                     */
+                    void run(boolean longer, int x) {
+                        if (longer) x++;
+                        while (x < 2) x++;
+                        for (int i = 0; i < 2; i++) x++;
+                    }
+                }""";
+        var expected = """
+                class Test {
+                    /**
+                     * Example.
+                     *
+                     * @param longer first
+                     * @param x      second
+                     */
+                    void run(boolean longer, int x) {
+                        if (longer) {
+                            x++;
+                        }
+                        while (x < 2) {
+                            x++;
+                        }
+                        for (int i = 0; i < 2; i++) {
+                            x++;
+                        }
+                    }
+                }""";
+        assertEquals(expected, StandaloneFormatter.formatCode(input, "Test.java"));
+        assertEquals(expected, StandaloneFormatter.formatCode(expected, "Test.java"));
+        assertEquals(expected, StandaloneFormatter.formatCodeRange(input, "Test.java", 1, 15));
+    }
+
+    @Test
     @DisplayName("Load 2-space indent config")
     void loadTwoSpaceConfig() {
         var configPath = getResourcePath("code-style-2-spaces.xml");
@@ -82,47 +123,6 @@ class CustomConfigTest {
         assertNotNull(actual);
         assertTrue(actual.contains("void method()"));
         assertTrue(actual.contains("int x = 1"));
-    }
-
-    @Test
-    @DisplayName("XML formatting uses 2-space indent after config load")
-    void xmlFormattingWithTwoSpaces() throws Exception {
-        var configPath = getResourcePath("code-style-2-spaces.xml");
-        loader = new CodeStyleLoader(configPath).applyFromXml();
-
-        var input = "<root><child><nested>text</nested></child></root>";
-        var actual = StandaloneFormatter.formatCode(input, "test.xml");
-
-        assertNotNull(actual);
-        // XML should be formatted with proper structure
-        assertTrue(actual.contains("<root>"));
-        assertTrue(actual.contains("</root>"));
-    }
-
-    @Test
-    @DisplayName("Kotlin formatting uses 2-space indent after config load")
-    void kotlinFormattingWithTwoSpaces() throws Exception {
-        var configPath = getResourcePath("code-style-2-spaces.xml");
-        loader = new CodeStyleLoader(configPath).applyFromXml();
-
-        var input = "class Calculator{fun add(a:Int,b:Int):Int{return a+b}}";
-        var actual = StandaloneFormatter.formatCode(input, "Calculator.kt");
-
-        assertNotNull(actual);
-        assertTrue(actual.contains("fun add"));
-    }
-
-    @Test
-    @DisplayName("Groovy formatting uses 2-space indent after config load")
-    void groovyFormattingWithTwoSpaces() throws Exception {
-        var configPath = getResourcePath("code-style-2-spaces.xml");
-        loader = new CodeStyleLoader(configPath).applyFromXml();
-
-        var input = "class Person{String name}";
-        var actual = StandaloneFormatter.formatCode(input, "Person.groovy");
-
-        assertNotNull(actual);
-        assertTrue(actual.contains("String name"));
     }
 
     @Test

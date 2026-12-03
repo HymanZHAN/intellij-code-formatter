@@ -1,7 +1,5 @@
 package com.intellij.formatter.services.codestyle;
 
-import com.intellij.json.formatter.JsonCodeStyleSettings;
-import com.intellij.lang.properties.psi.codeStyle.PropertiesCodeStyleSettings;
 import com.intellij.openapi.Disposable;
 import com.intellij.psi.codeStyle.CodeStyleSettingsService;
 import com.intellij.psi.codeStyle.CodeStyleSettingsServiceListener;
@@ -9,12 +7,8 @@ import com.intellij.psi.codeStyle.CustomCodeStyleSettingsFactory;
 import com.intellij.psi.codeStyle.FileTypeIndentOptionsFactory;
 import com.intellij.psi.codeStyle.JavaCodeStyleSettings;
 import com.intellij.psi.codeStyle.LanguageCodeStyleProvider;
-import com.intellij.psi.formatter.xml.XmlCodeStyleSettings;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jetbrains.kotlin.idea.core.formatter.KotlinCodeStyleSettings;
-import org.jetbrains.plugins.groovy.codeStyle.GroovyCodeStyleSettings;
-import org.jetbrains.yaml.formatter.YAMLCodeStyleSettings;
 import java.util.List;
 
 /**
@@ -27,13 +21,8 @@ import java.util.List;
  * @see LanguageCodeStyleProvider
  */
 public class CodeStyleSettingsProvider implements CodeStyleSettingsService {
-    private final List<LanguageCodeStyleProvider> languageProviders =
-            List.of(new MinimalJavaCodeStyleProvider(), new MinimalGroovyCodeStyleProvider(),
-                    new MinimalPropertiesCodeStyleProvider(), new MinimalKotlinCodeStyleProvider());
-    private final List<CustomCodeStyleSettingsFactory> customFactories =
-            List.of(JavaCodeStyleSettings::new, JsonCodeStyleSettings::new, XmlCodeStyleSettings::new,
-                    GroovyCodeStyleSettings::new, PropertiesCodeStyleSettings::new, YAMLCodeStyleSettings::new,
-                    KotlinCodeStyleSettings::new);
+    private final List<LanguageCodeStyleProvider> languageProviders = List.of(new MinimalJavaCodeStyleProvider());
+    private final List<CustomCodeStyleSettingsFactory> customFactories = List.of(JavaCodeStyleSettings::new);
 
     @Override
     public @NotNull List<CustomCodeStyleSettingsFactory> getCustomCodeStyleSettingsFactories() {

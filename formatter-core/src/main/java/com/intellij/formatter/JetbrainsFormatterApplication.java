@@ -203,7 +203,7 @@ public final class JetbrainsFormatterApplication {
         System.out.println("    2    Error (bad directory, or a file failed to read/format)");
         System.out.println();
         System.out.println("NOTES:");
-        System.out.println("    - Requires Java 25 or later");
+        System.out.println("    - The JVM JAR requires Java 25 or later");
         System.out.println("    - First run may take 2-3 seconds for JVM warmup");
     }
 }

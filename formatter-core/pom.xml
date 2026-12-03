@@ -103,13 +103,6 @@
     </dependency>
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.libraries.snakeyaml</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/lib/intellij.libraries.snakeyaml.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
       <artifactId>intellij.platform.analysis.impl</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
@@ -362,27 +355,6 @@
     </dependency>
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>Groovy</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/Groovy/lib/Groovy.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.libraries.kotlinc.kotlin.compiler.common</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/Kotlin/lib/intellij.libraries.kotlinc.kotlin.compiler.common.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.kotlin.formatter.minimal</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/Kotlin/lib/modules/intellij.kotlin.formatter.minimal.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
       <artifactId>intellij.java.frontback.impl</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
@@ -423,68 +395,38 @@
       <scope>system</scope>
       <systemPath>${project.build.directory}/ide/plugins/java/lib/intellij.java.syntax.jar</systemPath>
     </dependency>
+
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.json</artifactId>
+      <artifactId>intellij.java.impl</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/json/lib/intellij.json.jar</systemPath>
+      <systemPath>${project.build.directory}/ide/plugins/java/lib/modules/intellij.java.impl.jar</systemPath>
     </dependency>
+
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.json.syntax</artifactId>
+      <artifactId>intellij.platform.editor.ex</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/json/lib/intellij.json.syntax.jar</systemPath>
+      <systemPath>${project.build.directory}/ide/lib/intellij.platform.editor.ex.jar</systemPath>
     </dependency>
+
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.properties</artifactId>
+      <artifactId>intellij.platform.indexing.impl</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/properties/lib/intellij.properties.jar</systemPath>
+      <systemPath>${project.build.directory}/ide/lib/intellij.platform.indexing.impl.jar</systemPath>
     </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.properties.psi</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/properties/lib/intellij.properties.psi.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.xml.analysis.impl</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.analysis.impl.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.xml.analysis</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.analysis.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.xml.impl</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.impl.jar</systemPath>
-    </dependency>
+
+    <!-- Java's shared token sets and external annotations reference XML PSI types. -->
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
       <artifactId>intellij.xml.parser</artifactId>
       <version>${idea.version}</version>
       <scope>system</scope>
       <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.parser.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.xml.psi.impl</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.psi.impl.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>downloaded-intellij-jar</groupId>
@@ -499,27 +441,6 @@
       <version>${idea.version}</version>
       <scope>system</scope>
       <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.syntax.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.xml.ui.common</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/xml-plugin/lib/modules/intellij.xml.ui.common.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.yaml</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/yaml/lib/intellij.yaml.jar</systemPath>
-    </dependency>
-    <dependency>
-      <groupId>downloaded-intellij-jar</groupId>
-      <artifactId>intellij.yaml.syntax</artifactId>
-      <version>${idea.version}</version>
-      <scope>system</scope>
-      <systemPath>${project.build.directory}/ide/plugins/yaml/lib/intellij.yaml.syntax.jar</systemPath>
     </dependency>
 
     <dependency>
@@ -612,7 +533,6 @@
                 <include>lib/intellij.libraries.kotlinx.serialization.core.jar</include>
                 <include>lib/intellij.libraries.kotlinx.serialization.json.jar</include>
                 <include>lib/intellij.libraries.opentelemetry.jar</include>
-                <include>lib/intellij.libraries.snakeyaml.jar</include>
                 <include>lib/intellij.platform.analysis.impl.jar</include>
                 <include>lib/intellij.platform.analysis.jar</include>
                 <include>lib/intellij.platform.codeStyle.impl.jar</include>
@@ -621,10 +541,12 @@
                 <include>lib/intellij.platform.core.impl.jar</include>
                 <include>lib/intellij.platform.core.jar</include>
                 <include>lib/intellij.platform.diagnostic.telemetry.jar</include>
+                <include>lib/intellij.platform.editor.ex.jar</include>
                 <include>lib/intellij.platform.editor.ui.jar</include>
                 <include>lib/intellij.platform.ide.core.impl.jar</include>
                 <include>lib/intellij.platform.ide.core.jar</include>
                 <include>lib/intellij.platform.ide.impl.jar</include>
+                <include>lib/intellij.platform.indexing.impl.jar</include>
                 <include>lib/intellij.platform.indexing.jar</include>
                 <include>lib/intellij.platform.lang.impl.jar</include>
                 <include>lib/intellij.platform.lang.jar</include>
@@ -649,29 +571,16 @@
                 <include>lib/util-8.jar</include>
                 <include>lib/util.jar</include>
                 <include>lib/util_rt.jar</include>
-                <include>plugins/Groovy/lib/Groovy.jar</include>
-                <include>plugins/Kotlin/lib/intellij.libraries.kotlinc.kotlin.compiler.common.jar</include>
-                <include>plugins/Kotlin/lib/modules/intellij.kotlin.formatter.minimal.jar</include>
                 <include>plugins/java/lib/intellij.java.frontback.impl.jar</include>
                 <include>plugins/java/lib/intellij.java.frontback.psi.impl.jar</include>
                 <include>plugins/java/lib/intellij.java.frontback.psi.jar</include>
                 <include>plugins/java/lib/intellij.java.psi.impl.jar</include>
                 <include>plugins/java/lib/intellij.java.psi.jar</include>
                 <include>plugins/java/lib/intellij.java.syntax.jar</include>
-                <include>plugins/json/lib/intellij.json.jar</include>
-                <include>plugins/json/lib/intellij.json.syntax.jar</include>
-                <include>plugins/properties/lib/intellij.properties.jar</include>
-                <include>plugins/properties/lib/intellij.properties.psi.jar</include>
-                <include>plugins/xml-plugin/lib/modules/intellij.xml.analysis.impl.jar</include>
-                <include>plugins/xml-plugin/lib/modules/intellij.xml.analysis.jar</include>
-                <include>plugins/xml-plugin/lib/modules/intellij.xml.impl.jar</include>
+                <include>plugins/java/lib/modules/intellij.java.impl.jar</include>
                 <include>plugins/xml-plugin/lib/modules/intellij.xml.parser.jar</include>
-                <include>plugins/xml-plugin/lib/modules/intellij.xml.psi.impl.jar</include>
                 <include>plugins/xml-plugin/lib/modules/intellij.xml.psi.jar</include>
                 <include>plugins/xml-plugin/lib/modules/intellij.xml.syntax.jar</include>
-                <include>plugins/xml-plugin/lib/modules/intellij.xml.ui.common.jar</include>
-                <include>plugins/yaml/lib/intellij.yaml.jar</include>
-                <include>plugins/yaml/lib/intellij.yaml.syntax.jar</include>
               </includes>
             </configuration>
           </execution>
@@ -681,6 +590,9 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <argLine>--add-opens=java.base/java.util=ALL-UNNAMED</argLine>
+        </configuration>
         <version>3.2.5</version>
       </plugin>
 
@@ -720,6 +632,7 @@
                   <mainClass>com.intellij.formatter.JetbrainsFormatterApplication</mainClass>
                   <manifestEntries>
                     <Multi-Release>true</Multi-Release>
+                    <Add-Opens>java.base/java.util</Add-Opens>
                   </manifestEntries>
                 </transformer>
               </transformers>
@@ -798,7 +711,6 @@
                     <exclude>com/intellij/ide/ui/**</exclude>
                     <exclude>com/intellij/ide/wizard/**</exclude>
                     <exclude>com/intellij/ide/browsers/**</exclude>
-                    <exclude>com/intellij/ide/todo/**</exclude>
                     <exclude>com/intellij/ide/projectView/**</exclude>
                     <exclude>com/intellij/ide/favoritesTreeView/**</exclude>
                     <exclude>com/intellij/ide/hierarchy/**</exclude>

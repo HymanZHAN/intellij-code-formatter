@@ -1,312 +1,144 @@
-# IntelliJ IDEA Code Formatter (Standalone)
+# IntelliJ IDEA Java Formatter (Standalone)
 
-A standalone code formatter that leverages IntelliJ IDEA's powerful formatting engine without requiring a full IDE installation. The CLI recursively formats Java source directories; the underlying library also supports Kotlin, XML, JSON, YAML, Groovy, and Properties files programmatically.
+A Java-only CLI that uses IntelliJ IDEA's formatting engine without a full IDE installation. It recursively formats or checks `.java` files under a directory.
 
 ## Features
 
-- **Multiple File Types (Library API)**: Java, Kotlin, Groovy, XML, HTML, JSON, YAML, Properties supported via programmatic `StandaloneFormatter` API
-- **Precise Formatting**: Uses IntelliJ IDEA's native formatting engine for identical results
-- **Directory-Wide**: Recursively formats every `.java` file under a directory
-- **CI-Friendly Check Mode**: Verify formatting without writing changes, with exit codes for CI gating
-- **Custom Code Styles**: Load IntelliJ code style configurations exported from the IDE
-- **Headless Operation**: No GUI required, perfect for CI/CD pipelines
-- **Self-Contained**: Single fat JAR with all dependencies bundled
-- **Automatic Setup**: Maven handles IntelliJ IDEA download and configuration
+- IntelliJ IDEA 2026.3.0.1 Java formatting
+- Recursive directory traversal; `.git`, `build`, `target`, `out`, and `node_modules` are skipped
+- `--check` verifies formatting without changing files
+- Bundled ICIJ code style, or a custom IntelliJ code-style XML export
+- Headless operation and a self-contained JVM JAR
+- Preserves source-file line endings
 
-## Supported File Types
+The Maven-plugin module and non-Java language formatters have been removed. XML remains the format for code-style configuration, not a supported source language.
 
-The following file types are supported via the library API (`StandaloneFormatter.formatCode`). The `idea-format` CLI's directory mode currently formats `.java` files only.
+## Build and JVM Requirements
 
-| Type       | Extensions                                          |
-|------------|-----------------------------------------------------|
-| Java       | `.java`                                             |
-| Kotlin     | `.kt`, `.kts`, `.gradle.kts`                        |
-| Groovy     | `.groovy`, `.gradle`                                |
-| XML        | `.xml`, `.xsd`, `.xsl`, `.xslt`, `.wsdl`, `.fxml`, `.pom` |
-| HTML       | `.html`, `.htm`, `.xhtml`                           |
-| JSON       | `.json`                                             |
-| YAML       | `.yaml`, `.yml`                                     |
-| Properties | `.properties`                                       |
-
-## Requirements
-
-- **Java 25** or higher (required by IntelliJ IDEA 2026.3.0.1)
+- **Java 25** or higher
 - **Maven 3.9+** (wrapper included)
 
-## Quick Start
+## Build
 
-### 1. Build the Project
+On a fresh checkout, or after cleaning, run these as separate commands:
 
 ```bash
-git clone <repository-url>
-
-# Download and extract IntelliJ IDEA first, as its own command
 ./mvnw generate-sources
-
-# Then build the formatter
 ./mvnw package
 ```
 
-> **Note**: These must be two separate `./mvnw` invocations, not `./mvnw generate-sources package`. Maven resolves this project's dependencies once, up front, based on whatever already exists on disk when the command starts — before running any phase, including `generate-sources` itself. On a fresh clone, `target/ide` doesn't exist yet, so a single invocation that includes `package` fails immediately, before ever reaching the phase that would download IntelliJ IDEA and create those files. Running `generate-sources` as its own invocation first populates `target/ide`; only then does a second invocation find the files already present. This two-step is only needed on a fresh clone, or any time after `./mvnw clean` (which removes `target/`, including the extracted JARs) — once `target/ide` exists, ordinary `./mvnw package` runs work fine on their own.
->
-> The first build downloads IntelliJ IDEA 2026.3.0.1 (~1.7GB) and extracts the required modular JARs. Subsequent builds skip the download (cached); extraction re-runs each time. After upgrading the IntelliJ version, run `./mvnw clean`, then repeat the two build commands above to avoid mixing old and new JARs.
+The first command downloads IntelliJ IDEA (~1.7 GB, cached) and extracts the required JARs. Maven resolves the local system-scoped dependencies before compilation, so combining these phases in one invocation does not work on a fresh checkout.
 
-### 2. Format Files
-
-Using the wrapper script:
+The runnable JAR is `formatter-core/target/intellij-code-formatter.jar`.
 
 ```bash
-# Format every .java file under a directory (recursively)
-./formatter-core/scripts/idea-format src/main/java
-
-# Check formatting without writing changes (exit 1 if anything is non-compliant)
-./formatter-core/scripts/idea-format --check src/main/java
-
-# Format with custom code style
-./formatter-core/scripts/idea-format --style my-codestyle.xml src/main/java
-```
-
-`.git`, `build`, `target`, `out`, and `node_modules` directories are skipped
-automatically, at any depth.
-
-### Custom Code Style
-
-Export your IntelliJ code style and use it:
-
-```bash
-# Export from IntelliJ: Settings > Editor > Code Style > Export > IntelliJ IDEA code style XML
-./formatter-core/scripts/idea-format --style my-codestyle.xml src/main/java
-```
-
-## Programmatic Usage
-
-Use the formatter as a library in your Java applications:
-
-```java
-import com.intellij.formatter.core.StandaloneFormatter;
-import com.intellij.formatter.core.FormattingException;
-import com.intellij.formatter.core.CodeStyleLoadException;
-import com.intellij.formatter.config.CodeStyleLoader;
-
-public class Example {
-    public static void main(String[] args) throws FormattingException, CodeStyleLoadException {
-        // Optional: Load custom code style before formatting
-        CodeStyleLoader.loadFromFile("/path/to/code-style.xml");
-
-        // Format Java code
-        String javaCode = "public class Test{void method(){}}";
-        String formattedJava = StandaloneFormatter.formatCode(javaCode, "Test.java");
-
-        // Format XML
-        String xml = "<root><child>text</child></root>";
-        String formattedXml = StandaloneFormatter.formatCode(xml, "config.xml");
-
-        // Format JSON
-        String json = "{\"name\":\"test\",\"value\":123}";
-        String formattedJson = StandaloneFormatter.formatCode(json, "data.json");
-    }
-}
-```
-
-## Maven Plugin
-
-Besides the CLI, this project ships a Maven plugin that lints or auto-fixes
-Java formatting as part of a normal build, using the codestyle fixed in
-`formatter-core/src/main/resources/icij-codestyle.xml` — no per-project
-configuration needed.
-
-Add it to your `pom.xml` to fail the build on non-compliant files (bound to
-the `process-sources` phase):
-
-```xml
-<plugin>
-  <groupId>org.icij</groupId>
-  <artifactId>intellij-code-formatter-maven-plugin</artifactId>
-  <version>{{version}}</version>
-  <executions>
-    <execution>
-      <goals><goal>check</goal></goals>
-    </execution>
-  </executions>
-</plugin>
-```
-
-Replace `{{version}}` with the [latest release tag](https://github.com/ICIJ/intellij-code-formatter/tags). Both the plugin and `formatter-core` are published to Maven Central, so no extra repository configuration is needed.
-
-To fix files instead of failing the build, use the `format` goal instead of
-`check`. You can also run either goal directly without editing your `pom.xml`:
-
-```bash
-mvn org.icij:intellij-code-formatter-maven-plugin:format
-```
-
-Both goals only scan `${project.build.sourceDirectory}` (`src/main/java` by
-default) for `.java` files. Internally, each goal forks a `java` subprocess
-running `formatter-core`'s CLI with the `--add-opens` flags it requires —
-this is necessary because those flags can't be applied to your build's
-already-running Maven JVM, so expect each bound module to pay a small
-(~2-3 second) JVM startup cost. Run Maven with Java 25 or higher: the fork uses
-the same JDK as Maven.
-
-### Packaging and the first run
-
-The plugin is **self-contained**: `formatter-core`'s jar is embedded inside the
-plugin jar as a nested resource, so consumers resolve a single artifact and
-never need the core's coordinates in their `<repositories>`.
-
-Because the mojo forks `java -jar`, it needs the core as a real file on disk.
-On the very first execution it extracts the embedded jar to:
-
-```
-${settings.localRepository}/.cache/icij-formatter/intellij-code-formatter-<plugin version>.jar
-```
-
-That costs one ~157 MB write, once per plugin version per machine — not once
-per module and not once per build. Every later execution finds the cached file
-and reuses it. Keeping the cache inside the local repository means CI jobs that
-already cache `~/.m2` get the extracted jar for free.
-
-Two consequences worth knowing:
-
-- the plugin jar itself is ~157 MB, downloaded once at plugin resolution;
-- with the cache, the core ends up on disk twice (inside the plugin jar in
-  `~/.m2`, and extracted). Trimming the core's shade is tracked separately.
-
-## Building
-
-### Available Maven Goals
-
-| Goal                | Description                                             |
-|----------------------|----------------------------------------------------------|
-| `package`            | Compile, test, and build the fat JAR                    |
-| `test`               | Run the test suite                                      |
-| `exec:java`           | Run the formatter (use `-Dexec.args` for options)       |
-| `clean`               | Remove all build output, including downloaded/extracted IntelliJ IDEA JARs |
-
-### Build Examples
-
-```bash
-# Full build (fat JAR)
-./mvnw package
-
-# Run tests only
+# Run tests
 ./mvnw test
 
-# Run via Maven
-./mvnw -pl formatter-core exec:java -Dexec.args="src/main/java"
-./mvnw -pl formatter-core exec:java -Dexec.args="--check src/main/java"
-
-# Clean everything, including downloaded IDE JARs
+# Clean, including the extracted IntelliJ JARs
 ./mvnw clean
 ```
 
-> After `./mvnw clean`, rebuild with the two-step invocation from [Quick Start](#1-build-the-project) (`./mvnw generate-sources` then `./mvnw package`) — a single `./mvnw package` will fail since `target/ide` was just removed.
+After `clean`, repeat `generate-sources` before `package`.
 
-## Project Architecture
+## Native CLI (Linux x86-64)
 
-```
-├── pom.xml                       # Reactor aggregator (packaging=pom)
-├── formatter-core/               # CLI + library (unchanged from before the reactor split)
-│   ├── pom.xml                   # Build configuration with IDE download/extraction plugins
-│   ├── src/main/java/
-│   │   └── com/intellij/formatter/
-│   │       ├── JetbrainsFormatterApplication.java  # CLI entry point
-│   │       ├── bootstrap/
-│   │       │   ├── FormatterBootstrap.java         # IntelliJ Platform initialization
-│   │       │   ├── HeadlessMockApplication.java    # Headless application mock
-│   │       │   └── SilentLogger.java               # Log suppression
-│   │       ├── config/
-│   │       │   └── CodeStyleLoader.java            # Code style XML loading
-│   │       ├── core/
-│   │       │   ├── StandaloneFormatter.java        # Main formatting API
-│   │       │   ├── JavaFileTraverser.java          # Recursive .java file discovery
-│   │       │   ├── DirectoryFormatter.java         # Directory-wide format/check runs
-│   │       │   ├── FormatReport.java               # Format/check run results
-│   │       │   ├── FormattingException.java        # Formatting errors
-│   │       │   └── CodeStyleLoadException.java     # Config loading errors
-│   │       └── services/                           # IntelliJ service implementations
-│   ├── src/main/resources/
-│   │   └── icij-codestyle.xml                      # Fixed default codestyle, reused as-is by the maven plugin
-│   ├── scripts/
-│   │   └── idea-format                             # Shell wrapper script
-│   └── target/ide/                                 # Downloaded IntelliJ JARs, generated by Maven build (gitignored)
-└── maven-plugin/                 # Maven plugin (this module never touches IntelliJ classes directly —
-    ├── pom.xml                   # it forks formatter-core's shaded jar as a subprocess)
-    └── src/main/java/org/icij/formatter/maven/
-        ├── AbstractFormatterMojo.java          # Shared parameters, subprocess fork, exit code handling
-        ├── CheckMojo.java                      # `check` goal — lints, fails the build, writes nothing
-        └── FormatMojo.java                     # `format` goal — rewrites non-compliant files
+Install **GraalVM for JDK 25**, plus GCC and zlib development headers. The parity tests also need Python 3 (standard library only). After building the JVM JAR:
+
+```bash
+# With SDKMAN, select your installed GraalVM version for this shell
+sdk use java 25.0.5.1-graal
+./formatter-core/scripts/build-native
+./formatter-core/scripts/test-native
+
+./formatter-core/target/native/idea-format --check src/main/java
 ```
 
-## How It Works
+Alternatively, set `GRAALVM_HOME` explicitly when running `build-native`. The script uses a 4 GB builder heap and four compiler threads; additional Native Image options can be passed as arguments.
 
-The formatter creates a minimal IntelliJ Platform environment that runs headlessly:
+The `scripts/idea-format` launcher automatically prefers the native binary when it exists. Rebuild native after changing the JVM JAR; to explicitly use the JVM, invoke `java -jar`.
 
-1. **Bootstrap**: Initializes a mock IntelliJ application with minimal required services
-2. **PSI Parsing**: Uses IntelliJ's Program Structure Interface (PSI) to parse source code
-3. **Code Style**: Applies configured code style settings via `CodeStyleManager`
-4. **Formatting**: Executes IntelliJ's formatting model to produce formatted output
+The native CLI needs **no installed JVM**, but is not a single-file executable: keep all generated `.so` files beside `idea-format`. `formatter-core/target/idea-format-native.tar.gz` packages this directory for distribution. It requires a compatible Linux/glibc system and the system libraries used by headless AWT. Other operating systems have not been validated.
 
-This approach ensures **identical formatting results** to IntelliJ IDEA while running without a GUI.
+Reachability metadata lives in `formatter-core/native/`. Native/JVM parity tests cover bundled and custom styles, Javadoc normalization, forced braces, modern Java syntax, malformed source, CRLF, ignored files, and CLI errors.
+
+A local Linux source-tree check, using five fresh processes with a warm filesystem cache, measured median times of **0.184 s native vs 1.723 s JVM**. Sample peak RSS was **95 MiB vs 283 MiB**. These are observations on one machine, not performance guarantees.
+
+## Usage
+
+```bash
+# Format every .java file recursively
+./formatter-core/scripts/idea-format src/main/java
+
+# Check without writing changes
+./formatter-core/scripts/idea-format --check src/main/java
+
+# Use a custom code-style XML export
+./formatter-core/scripts/idea-format --style my-codestyle.xml src/main/java
+```
+
+Export a style from IntelliJ IDEA with **Settings > Editor > Code Style > Export > IntelliJ IDEA code style XML**. Without `--style`, the CLI uses `formatter-core/src/main/resources/icij-codestyle.xml`.
+
+The JAR can also be run directly:
+
+```bash
+java -jar formatter-core/target/intellij-code-formatter.jar --check src/main/java
+```
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Success; all files formatted or already compliant |
+| `1` | `--check` found formatting differences |
+| `2` | Invalid arguments, or a file failed to read or format |
+
+Non-Java files are ignored during directory traversal.
+
+## Architecture
+
+```text
+pom.xml                         # Parent build and release configuration
+formatter-core/
+  pom.xml                       # CLI build and IntelliJ extraction
+  src/main/java/com/intellij/formatter/
+    JetbrainsFormatterApplication.java
+    bootstrap/                  # Minimal IntelliJ application and Java registration
+    config/                     # Code-style XML loading
+    core/                       # Java formatting and directory traversal
+    services/                   # Headless IntelliJ service implementations
+  src/main/resources/icij-codestyle.xml
+  src/test/                     # Java formatting, configuration, and CLI tests
+  native/                       # Native Image reachability metadata
+  scripts/idea-format           # Native-first launcher, with JVM fallback
+  scripts/build-native          # Compile and package the Linux native CLI
+  scripts/test-native           # Native/JVM parity checks
+  target/                       # Generated artifacts (gitignored)
+```
+
+The formatter creates a mock IntelliJ application and project, parses Java into PSI trees, and applies `CodeStyleManager` under a write action. It does not compile or execute the source being formatted.
 
 ## Troubleshooting
 
-### Common Issues
+- Missing local IntelliJ JAR: run `./mvnw generate-sources` before building.
+- Java version error: use Java 25 or higher.
+- Reflective-access error: use the launcher, which supplies the JVM `--add-opens` flags.
 
-| Issue | Solution |
-|-------|----------|
-| `OutOfMemoryError` | Increase heap: `-Xmx2g` |
-| `IllegalAccessError` | Ensure all `--add-opens` flags are present |
-| `FileNotFoundException` for JAR | Run `./mvnw package` first |
-
-### Debug Mode
-
-Enable verbose logging by setting the system property:
+For verbose bootstrap logging:
 
 ```bash
-java -Didea.log.debug=true ... -jar formatter.jar src/main/java
+java -Didea.log.debug=true -jar formatter-core/target/intellij-code-formatter.jar --check src/main/java
 ```
 
-## Release process
-
-Cut a release with:
+## Releases
 
 ```bash
 make release NEW_VERSION=x.y.z
 git push origin main --tags
 ```
 
-`make release` sets the reactor's version (the `revision` property in the
-root `pom.xml`, inherited by `formatter-core` and `maven-plugin`) to
-`NEW_VERSION`, commits that as `[release] x.y.z [skip ci]`, and tags the
-commit — so the tag always points at a commit where the poms already carry
-that exact version. Pushing the tag triggers `.github/workflows/maven.yml`,
-which:
+This updates the root POM's `revision`, commits and tags the release. GitHub Actions builds and tests both CLI variants, attaches the runnable JAR and Linux x86-64 native archive to the GitHub Release, and publishes the core JAR artifact to Maven Central. Deployment requires the Sonatype and GPG repository secrets configured in `.github/workflows/maven.yml`.
 
-1. Builds and tests the full reactor (same as every push).
-2. Creates a GitHub Release named after the tag, with the `formatter-core`
-   and `maven-plugin` jars attached as standalone downloads.
-3. Publishes both `formatter-core` and `maven-plugin` to Maven Central under
-   that version, signing artifacts and attaching sources/javadoc jars as
-   Central requires.
-
-The deploy step needs repository secrets configured under **Settings →
-Secrets and variables → Actions**
-
-Once published, consume either module with the tag as the version — no extra
-repository configuration needed, both resolve from Central:
-
-```xml
-<dependency>
-  <groupId>org.icij</groupId>
-  <artifactId>intellij-code-formatter</artifactId>
-  <version>Tag</version>
-</dependency>
-```
 ## License
 
-MIT License
-
-## Acknowledgments
-
-Built on top of [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/) by JetBrains.
+MIT License. Built on IntelliJ IDEA by JetBrains; bundled dependencies retain their respective licenses.

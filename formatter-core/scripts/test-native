@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Check native/JVM CLI parity on disposable Java files; never modify the checkout."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+CORE = Path(__file__).resolve().parents[1]
+JAVA = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
+JVM = [JAVA, "-jar", str(CORE / "target/intellij-code-formatter.jar")]
+NATIVE = [str(CORE / "target/native/idea-format"), "-XX:MissingRegistrationReportingMode=Exit"]
+CASES = {
+    "Simple.java": "public class Simple{void method(){int x=1;}}",
+    "Modern.java": 'record Modern<T>(T value){static String f(Object x){return switch(x){case String s->s;default->"";};}}',
+    "Catch.java": "class Catch{void f(){try{f();}catch(IllegalArgumentException|IllegalStateException e){throw e;}}}",
+    "Comments.java": "/** Example. @param <T> type */ class Comments<T>{// comment\njava.util.List<T> f(){return java.util.List.of();}}",
+    "Processors.java": "class Processors{/** Example.\n * @param longer first\n * @param x second\n */ void run(boolean longer,int x){if(longer)x++;while(x<2)x++;for(int i=0;i<2;i++)x++;}}",
+    "TextBlock.java": 'class TextBlock{String s="""\nhello\nworld\n""";}',
+    "Windows.java": "class Windows{\r\nvoid f(){int x=1;}\r\n}\r\n",
+    "Unicode.java": 'class Unicode{String s="café 你好";}',
+    "Broken.java": "class Broken { void f( { int x=1;",
+}
+
+
+def run(command, arguments, expected):
+    environment = dict(os.environ)
+    if command == NATIVE:
+        environment["JAVA_HOME"] = "/no-jvm-required"
+    result = subprocess.run(command + list(map(str, arguments)), capture_output=True, timeout=30, env=environment)
+    assert result.returncode == expected, (command, arguments, result.returncode, result.stdout, result.stderr)
+    return result
+
+
+with tempfile.TemporaryDirectory(prefix="formatter-native-test-") as tmp:
+    root = Path(tmp)
+    shutil.copytree(CORE / "target/native", root / "relocated")
+    NATIVE[0] = str(root / "relocated/idea-format")
+    styles = [None, CORE / "src/test/resources/code-style-2-spaces.xml", CORE / "src/test/resources/code-style-tabs.xml", CORE / "src/test/resources/code-style-processors.xml"]
+    # Exercise options not present in the tracing corpus, to verify broad settings-field metadata.
+    custom = root / "custom.xml"
+    custom.write_text('<code_scheme name="Custom"><JavaCodeStyleSettings><option name="JD_ADD_BLANK_AFTER_DESCRIPTION" value="false"/></JavaCodeStyleSettings><codeStyleSettings language="JAVA"><option name="SPACE_AROUND_ASSIGNMENT_OPERATORS" value="false"/><option name="SPACE_BEFORE_IF_PARENTHESES" value="false"/></codeStyleSettings></code_scheme>')
+    styles.append(custom)
+    for index, style in enumerate(styles):
+        jvm_dir, native_dir = root / f"jvm-{index}", root / f"native-{index}"
+        jvm_dir.mkdir()
+        for name, text in CASES.items():
+            (jvm_dir / name).write_bytes(text.encode())
+        (jvm_dir / "Ignored.kt").write_text("class Ignored{val x=1}")
+        (jvm_dir / "target").mkdir()
+        (jvm_dir / "target/Skipped.java").write_text("class Skipped{int x=1;}")
+        shutil.copytree(jvm_dir, native_dir)
+        options = ["--style", style] if style else []
+        before = {p.relative_to(native_dir): p.read_bytes() for p in native_dir.rglob("*") if p.is_file()}
+        run(JVM, options + ["--check", jvm_dir], 1)
+        run(NATIVE, options + ["--check", native_dir], 1)
+        assert before == {p.relative_to(native_dir): p.read_bytes() for p in native_dir.rglob("*") if p.is_file()}
+        run(JVM, options + [jvm_dir], 0)
+        run(NATIVE, options + [native_dir], 0)
+        for path in jvm_dir.rglob("*"):
+            if path.is_file():
+                assert path.read_bytes() == (native_dir / path.relative_to(jvm_dir)).read_bytes(), path
+        if style and style.name == "code-style-processors.xml":
+            processed = (native_dir / "Processors.java").read_text()
+            assert "@param x      second" in processed, processed
+            assert "if (longer) {" in processed, processed
+            assert "while (x < 2) {" in processed, processed
+            assert "for (int i = 0; i < 2; i++) {" in processed, processed
+        assert (native_dir / "Windows.java").read_bytes().count(b"\r\n") > 0
+        assert (native_dir / "Ignored.kt").read_bytes() == before[Path("Ignored.kt")]
+        assert (native_dir / "target/Skipped.java").read_bytes() == before[Path("target/Skipped.java")]
+        run(NATIVE, options + ["--check", native_dir], 0)
+        print(f"PASS native/JVM parity: {style.name if style else 'bundled style'}")
+
+    for arguments in [[], ["--unknown"], ["--style"], [root / "missing"]]:
+        run(JVM, arguments, 2)
+        run(NATIVE, arguments, 2)
+    bad = root / "bad.xml"
+    bad.write_text("invalid XML")
+    run(JVM, ["--style", bad, root], 2)
+    run(NATIVE, ["--style", bad, root], 2)
+    run(NATIVE, ["--help"], 0)
+    run(NATIVE, ["--version"], 0)
+    # The launcher must prefer native, rather than starting even an available Java executable.
+    fake_bin = root / "fake-bin"
+    fake_bin.mkdir()
+    fake_java = fake_bin / "java"
+    fake_java.write_text("#!/bin/sh\nexit 99\n")
+    fake_java.chmod(0o755)
+    os.environ["PATH"] = str(fake_bin) + os.pathsep + os.environ["PATH"]
+    run([str(CORE / "scripts/idea-format")], ["--version"], 0)
+    print("PASS CLI errors, help, version, relocation, and native launcher")
